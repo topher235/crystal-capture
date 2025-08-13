@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3 uid="uid://ptr5ns3c1nm2"]
+
+[ext_resource type="Script" uid="uid://boa6r1x4jrme5" path="res://tools/circle_path.gd" id="1_qwir8"]
+[ext_resource type="PackedScene" uid="uid://bmvln7fh6uwrw" path="res://scenes/clock/ClockHandHitbox.tscn" id="2_frqqr"]
+[ext_resource type="Script" uid="uid://uauq5k7lbfip" path="res://scenes/clock/clock_face.gd" id="5_frqqr"]
+[ext_resource type="Texture2D" uid="uid://bsa64twijcnk2" path="res://assets/aseprite/clock-hand.png" id="5_vduqq"]
+[ext_resource type="Texture2D" uid="uid://fmxaalsjfocg" path="res://assets/aseprite/clock-face.png" id="6_qj55v"]
+[ext_resource type="Script" uid="uid://k8vxm7yhlv3u" path="res://scenes/clock/clock_hand_sprite.gd" id="7_nwyqc"]
+
+[sub_resource type="Curve2D" id="Curve2D_vduqq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -32, 0, 0, 0, 0, 6.24289, -31.3851, 0, 0, 0, 0, 12.2459, -29.5641, 0, 0, 0, 0, 17.7782, -26.607, 0, 0, 0, 0, 22.6274, -22.6274, 0, 0, 0, 0, 26.607, -17.7782, 0, 0, 0, 0, 29.5641, -12.2459, 0, 0, 0, 0, 31.3851, -6.24289, 0, 0, 0, 0, 32, 1.39876e-06, 0, 0, 0, 0, 31.3851, 6.24289, 0, 0, 0, 0, 29.5641, 12.2459, 0, 0, 0, 0, 26.607, 17.7782, 0, 0, 0, 0, 22.6274, 22.6274, 0, 0, 0, 0, 17.7782, 26.607, 0, 0, 0, 0, 12.2459, 29.5641, 0, 0, 0, 0, 6.24289, 31.3851, 0, 0, 0, 0, -2.79753e-06, 32, 0, 0, 0, 0, -6.24289, 31.3851, 0, 0, 0, 0, -12.2459, 29.5641, 0, 0, 0, 0, -17.7782, 26.607, 0, 0, 0, 0, -22.6274, 22.6274, 0, 0, 0, 0, -26.607, 17.7783, 0, 0, 0, 0, -29.5641, 12.2459, 0, 0, 0, 0, -31.3851, 6.24289, 0, 0, 0, 0, -32, -3.81596e-07, 0, 0, 0, 0, -31.3851, -6.24289, 0, 0, 0, 0, -29.5641, -12.2459, 0, 0, 0, 0, -26.607, -17.7782, 0, 0, 0, 0, -22.6274, -22.6274, 0, 0, 0, 0, -17.7782, -26.607, 0, 0, 0, 0, -12.2459, -29.5641, 0, 0, 0, 0, -6.24289, -31.3851, 0, 0, 0, 0, 0, -32)
+}
+point_count = 33
+
+[node name="ClockFace" type="Node" node_paths=PackedStringArray("clock_hand_hitbox", "path", "clock_hand_sprite", "tick_timer")]
+script = ExtResource("5_frqqr")
+clock_hand_hitbox = NodePath("Control/Path2D/ClockHandFollow2D/ClockHandHitbox")
+path = NodePath("Control/Path2D")
+clock_hand_sprite = NodePath("Control/ClockHandPin/ClockHandSprite")
+tick_timer = NodePath("TickTimer")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ClockFaceSprite" type="Sprite2D" parent="Control"]
+texture_filter = 1
+position = Vector2(93, 159)
+texture = ExtResource("6_qj55v")
+
+[node name="Path2D" type="Path2D" parent="Control" node_paths=PackedStringArray("clock_face_sprite")]
+position = Vector2(93, 158)
+curve = SubResource("Curve2D_vduqq")
+script = ExtResource("1_qwir8")
+clock_face_sprite = NodePath("../ClockFaceSprite")
+
+[node name="ClockHandFollow2D" type="PathFollow2D" parent="Control/Path2D"]
+position = Vector2(0, -32)
+rotation = 0.0981751
+rotates = false
+
+[node name="ClockHandHitbox" parent="Control/Path2D/ClockHandFollow2D" node_paths=PackedStringArray("path_follow") instance=ExtResource("2_frqqr")]
+path_follow = NodePath("..")
+speed = 3
+
+[node name="ClockHandPin" type="Marker2D" parent="Control"]
+position = Vector2(93, 158)
+
+[node name="ClockHandSprite" type="Sprite2D" parent="Control/ClockHandPin" node_paths=PackedStringArray("pivot_point")]
+texture_filter = 1
+position = Vector2(0, -14)
+texture = ExtResource("5_vduqq")
+script = ExtResource("7_nwyqc")
+pivot_point = NodePath("..")
+
+[node name="TickTimer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="TickTimer" to="." method="_on_tick_timeout"]

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BaseLevel" load_steps=9 format=3 uid="uid://cc8rpl6vux2nl"]
+
+[ext_resource type="Script" uid="uid://bs8jd41xnqx1u" path="res://resources/levels/base_level.gd" id="1_hndnq"]
+[ext_resource type="Script" uid="uid://kgkhu5qgudls" path="res://resources/levels/crystal_location.gd" id="1_sfdh2"]
+[ext_resource type="Resource" uid="uid://ov77vmt8rmdc" path="res://resources/crystals/speed_crystal.tres" id="2_yc005"]
+[ext_resource type="Resource" uid="uid://cjw82e0xaaagy" path="res://resources/crystals/reverse_crystal.tres" id="3_117ja"]
+
+[sub_resource type="Resource" id="Resource_rpy2t"]
+script = ExtResource("1_sfdh2")
+crystal = ExtResource("2_yc005")
+progress_ratio = 0.5
+metadata/_custom_type_script = "uid://kgkhu5qgudls"
+
+[sub_resource type="Resource" id="Resource_2hak1"]
+script = ExtResource("1_sfdh2")
+crystal = ExtResource("3_117ja")
+progress_ratio = 0.0
+metadata/_custom_type_script = "uid://kgkhu5qgudls"
+
+[sub_resource type="Resource" id="Resource_117ja"]
+script = ExtResource("1_sfdh2")
+crystal = ExtResource("2_yc005")
+progress_ratio = 0.5
+metadata/_custom_type_script = "uid://kgkhu5qgudls"
+
+[sub_resource type="Resource" id="Resource_8dpr2"]
+script = ExtResource("1_sfdh2")
+crystal = ExtResource("2_yc005")
+progress_ratio = 0.75
+metadata/_custom_type_script = "uid://kgkhu5qgudls"
+
+[resource]
+script = ExtResource("1_hndnq")
+crystal_locations = Array[ExtResource("1_sfdh2")]([SubResource("Resource_rpy2t"), SubResource("Resource_2hak1"), SubResource("Resource_117ja"), SubResource("Resource_8dpr2")])
+metadata/_custom_type_script = "uid://bs8jd41xnqx1u"

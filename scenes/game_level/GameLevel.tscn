@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://cb3j5d4e7abcf"]
+
+[ext_resource type="PackedScene" uid="uid://ptr5ns3c1nm2" path="res://scenes/clock/ClockFace.tscn" id="1_1ido6"]
+[ext_resource type="Resource" uid="uid://cc8rpl6vux2nl" path="res://resources/levels/level_1.tres" id="2_a76ui"]
+[ext_resource type="Script" uid="uid://5ku04ra3nt1x" path="res://scenes/game_level/game_manager.gd" id="2_undh5"]
+
+[node name="GameLevel" type="Node2D" node_paths=PackedStringArray("clock_face", "score_label", "level_over_label")]
+script = ExtResource("2_undh5")
+level = ExtResource("2_a76ui")
+clock_face = NodePath("CanvasLayer/ClockFace")
+score_label = NodePath("CanvasLayer/MarginContainer/PointsLabel")
+level_over_label = NodePath("CanvasLayer/CenterContainer/EndLevelLabel")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Background" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ClockFace" parent="CanvasLayer" instance=ExtResource("1_1ido6")]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 10
+
+[node name="PointsLabel" type="Label" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Score: "
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndLevelLabel" type="Label" parent="CanvasLayer/CenterContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64

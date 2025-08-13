@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BaseEffect" load_steps=2 format=3 uid="uid://cmsq5yvh0hwbq"]
+
+[ext_resource type="Script" uid="uid://cik445n2pojig" path="res://resources/effects/base_effect.gd" id="1_vxfk2"]
+
+[resource]
+script = ExtResource("1_vxfk2")
+speed_delta = 0
+direction = 1
+progress_ratio = 0.5
+is_visible = true
+metadata/_custom_type_script = "uid://cik445n2pojig"

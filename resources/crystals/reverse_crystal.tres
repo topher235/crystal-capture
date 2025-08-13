@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BaseCrystal" load_steps=5 format=3 uid="uid://cjw82e0xaaagy"]
+
+[ext_resource type="Script" uid="uid://cik445n2pojig" path="res://resources/effects/base_effect.gd" id="1_ul85s"]
+[ext_resource type="Script" uid="uid://bk10qrhjxnqhj" path="res://resources/crystals/base_crystal.gd" id="2_0eta2"]
+[ext_resource type="Resource" uid="uid://bhxr0cq66w18f" path="res://resources/effects/reverse_effect.tres" id="2_ifsqw"]
+[ext_resource type="Texture2D" uid="uid://ccx2c37uxj6f3" path="res://assets/crystals/9.png" id="4_ifsqw"]
+
+[resource]
+script = ExtResource("2_0eta2")
+texture = ExtResource("4_ifsqw")
+points = 5
+effects = Array[ExtResource("1_ul85s")]([ExtResource("2_ifsqw")])
+metadata/_custom_type_script = "uid://bk10qrhjxnqhj"

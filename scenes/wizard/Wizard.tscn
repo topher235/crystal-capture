@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://mexay0avhmq7"]
+
+[ext_resource type="Script" uid="uid://be01hh6gimetg" path="res://scenes/wizard/wizard.gd" id="1_1o83j"]
+[ext_resource type="Texture2D" uid="uid://c4o82yaufln5m" path="res://assets/wizards/duck/idle-ss.png" id="2_gho8i"]
+
+[node name="Wizard" type="Node2D"]
+script = ExtResource("1_1o83j")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_gho8i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
